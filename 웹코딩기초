@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERIX | RUN BEYOND LIMITS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 상단 메뉴 -->
+  <header>
+    <a href="#home" class="logo">AERIX<span>.</span></a>
+
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#product">PRODUCT</a>
+      <a href="#features">FEATURES</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 메인 광고 화면 -->
+  <main id="home">
+    <div class="hero-text">
+      <p class="small-title">NEW RUNNING COLLECTION</p>
+      <h1>RUN BEYOND<br><span>LIMITS.</span></h1>
+      <p class="description">
+        가볍게 달리고, 한계를 넘어라.<br>
+        당신의 러닝을 위한 새로운 선택, AERIX.
+      </p>
+      <a href="#product" class="main-btn">DISCOVER MORE ↗</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="운동화.png" alt="AERIX 러닝화 메인 이미지">
+    </div>
+  </main>
+
+  <!-- 제품 소개 -->
+  <section id="product">
+    <div class="section-title">
+      <p>OUR COLLECTION</p>
+      <h2>RUNNING SHOES</h2>
+      <span>당신의 러닝을 완성하는 AERIX</span>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="4번.png" alt="AERIX 러닝화 1">
+        <h3>AERIX RUN 01</h3>
+        <p>가볍고 역동적인 러닝 디자인</p>
+      </div>
+
+      <div class="product-card">
+        <img src="1번.png" alt="AERIX 러닝화 2">
+        <h3>AERIX RUN 02</h3>
+        <p>편안한 착용감을 위한 디자인</p>
+      </div>
+
+      <div class="product-card">
+        <img src="2번.png" alt="AERIX 러닝화 3">
+        <h3>AERIX RUN 03</h3>
+        <p>일상과 운동을 함께하는 스타일</p>
+      </div>
+
+      <div class="product-card">
+        <img src="3번.png" alt="AERIX 러닝화 4">
+        <h3>AERIX RUN 04</h3>
+        <p>새로운 러닝을 위한 감각적인 디자인</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 제품 특징 -->
+  <section id="features">
+    <div class="section-title">
+      <p>WHY AERIX?</p>
+      <h2>RUN WITH COMFORT</h2>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-icon">01</div>
+        <h3>LIGHT WEIGHT</h3>
+        <p>가벼운 디자인으로<br>자유로운 움직임</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">02</div>
+        <h3>SOFT CUSHION</h3>
+        <p>편안한 쿠션감으로<br>쾌적한 러닝</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">03</div>
+        <h3>STABLE FIT</h3>
+        <p>안정적인 착용감으로<br>편안한 달리기</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 광고 -->
+  <section id="contact">
+    <p>YOUR RUN, YOUR LIMIT.</p>
+    <h2>MAKE EVERY STEP COUNT.</h2>
+    <button onclick="showMessage()">AERIX 만나보기 ↗</button>
+  </section>
+
+  <!-- 하단 정보 -->
+  <footer>
+    <h2>AERIX<span>.</span></h2>
+    <p>RUN BEYOND LIMITS</p>
+    <p>© 2026 AERIX. ALL RIGHTS RESERVED.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>세이코 sbpx083 | 상품 소개</title>
+  <style>
+    :root {
+      --navy-900:#070b14;
+      --navy-800:#0d1424;
+      --navy-700:#152038;
+      --steel:#c9d1dc;
+      --steel-dark:#8a94a6;
+      --gold:#c9a45c;
+      --gold-light:#ead39a;
+      --text:#eef1f5;
+      --muted:#8d96a8;
+      --line:rgba(201,209,220,.14);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:92px; }
+    body {
+      margin:0;
+      color:var(--text);
+      font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+      background:
+        radial-gradient(ellipse at top, #1b2a4a 0%, transparent 55%),
+        linear-gradient(180deg,var(--navy-800),var(--navy-900));
+      background-attachment:fixed;
+      line-height:1.75;
+      min-height:100vh;
+    }
+    a { color:inherit; text-decoration:none; }
+    img { display:block; width:100%; height:100%; object-fit:cover; }
+    .wrap { width:min(1100px, calc(100% - 40px)); margin:auto; }
+
+    /* 헤더 */
+    header {
+      padding:40px 0 30px;
+      text-align:center;
+      background:linear-gradient(180deg,rgba(21,32,56,.9),transparent);
+      border-bottom:1px solid var(--line);
+    }
+    .eyebrow {
+      font-size:12px;
+      letter-spacing:.32em;
+      color:var(--gold);
+      font-weight:bold;
+    }
+    h1 {
+      margin:8px 0 6px;
+      font-size:clamp(30px,5vw,50px);
+      letter-spacing:-.03em;
+      font-weight:700;
+      background:linear-gradient(100deg,#ffffff 0%,var(--steel) 45%,var(--gold-light) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    header p { margin:0; color:var(--muted); font-size:15px; letter-spacing:.06em; }
+
+    /* 메뉴: 스틸 메탈 질감 */
+    nav {
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(7,11,20,.78);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+      box-shadow:0 8px 30px rgba(0,0,0,.45);
+    }
+    nav .wrap { display:flex; justify-content:center; gap:clamp(5px,3vw,36px); }
+    nav a {
+      padding:18px 10px;
+      font-size:14px;
+      font-weight:700;
+      color:var(--steel-dark);
+      border-bottom:2px solid transparent;
+      white-space:nowrap;
+      transition:color .3s, border-color .3s;
+    }
+    nav a:hover,nav a:focus-visible { color:var(--gold-light); border-color:var(--gold); outline:none; }
+
+    /* 히어로 */
+    .hero {
+      position:relative;
+      padding:72px 0;
+      background:
+        radial-gradient(circle at 75% 40%, rgba(201,164,92,.14), transparent 50%),
+        linear-gradient(120deg,rgba(21,32,56,.6),rgba(7,11,20,.2));
+    }
+    .hero-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px; }
+    .hero h2 {
+      font-size:clamp(32px,4.5vw,54px);
+      letter-spacing:-.04em;
+      line-height:1.3;
+      margin:14px 0 22px;
+      font-weight:700;
+    }
+    .hero p { color:var(--muted); max-width:460px; }
+    .pill {
+      display:inline-block;
+      border:1px solid rgba(201,164,92,.5);
+      color:var(--gold-light);
+      background:rgba(201,164,92,.08);
+      border-radius:30px;
+      padding:6px 16px;
+      font-size:12px;
+      font-weight:bold;
+      letter-spacing:.12em;
+    }
+    .hero-picture {
+      height:430px;
+      border-radius:22px;
+      overflow:hidden;
+      border:1px solid rgba(201,209,220,.2);
+      box-shadow:0 30px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.05);
+    }
+    .hero-picture img { filter:contrast(1.06) saturate(1.02); }
+
+    .btn {
+      display:inline-block;
+      margin-top:18px;
+      background:linear-gradient(135deg,var(--gold-light),var(--gold));
+      color:#1a1409;
+      padding:13px 28px;
+      border-radius:8px;
+      font-weight:bold;
+      letter-spacing:.03em;
+      box-shadow:0 10px 24px rgba(201,164,92,.25);
+      transition:transform .3s, box-shadow .3s;
+    }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(201,164,92,.38); }
+
+    /* 섹션 */
+    section.content { padding:90px 0; }
+    section.alt { background:linear-gradient(180deg,rgba(13,20,36,.85),rgba(7,11,20,.85)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .section-head { text-align:center; margin-bottom:40px; }
+    .section-head h2 { margin:8px 0; font-size:clamp(26px,4vw,34px); letter-spacing:-.03em; font-weight:700; }
+    .section-head p { margin:0; color:var(--muted); }
+
+    /* 특징 카드: 메탈 베젤 느낌 */
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .feature {
+      background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:32px 26px;
+      position:relative;
+      transition:transform .4s, border-color .4s, box-shadow .4s;
+    }
+    .feature::before {
+      content:"";
+      position:absolute;
+      top:0; left:24px; right:24px;
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+    .feature:hover { transform:translateY(-6px); border-color:rgba(201,164,92,.4); box-shadow:0 20px 40px rgba(0,0,0,.45); }
+    .feature .symbol { font-size:28px; }
+    .feature h3 { margin:12px 0 8px; font-size:19px; color:var(--gold-light); }
+    .feature p { color:var(--muted); margin:0; font-size:14px; }
+
+    /* 갤러리 */
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .gallery figure {
+      margin:0;
+      border-radius:16px;
+      overflow:hidden;
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      transition:transform .4s, box-shadow .4s, border-color .4s;
+    }
+    .gallery figure:hover { transform:translateY(-5px); border-color:rgba(201,164,92,.45); box-shadow:0 22px 40px rgba(0,0,0,.5); }
+    .gallery img { height:260px; filter:contrast(1.05); transition:transform .8s ease; }
+    .gallery figure:hover img { transform:scale(1.06); }
+    figcaption { padding:13px 16px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+
+    /* 동영상 */
+    .video-box {
+      max-width:850px;
+      margin:auto;
+      border-radius:20px;
+      overflow:hidden;
+      background:#000;
+      border:1px solid var(--line);
+      box-shadow:0 24px 50px rgba(0,0,0,.6);
+    }
+    video { display:block; width:100%; aspect-ratio:16/9; background:#000; }
+    .video-note { text-align:center; color:var(--muted); font-size:14px; margin-top:16px; }
+
+    /* 상세 표 */
+    .details {
+      max-width:850px;
+      margin:auto;
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      background:rgba(255,255,255,.02);
+    }
+    .details table { width:100%; border-collapse:collapse; }
+    .details th,.details td { padding:18px 22px; border-bottom:1px solid var(--line); text-align:left; font-size:15px; }
+    .details tr:last-child th,.details tr:last-child td { border-bottom:0; }
+    .details th { background:rgba(201,209,220,.05); width:30%; color:var(--gold-light); font-weight:700; }
+    .details td { color:#cdd3dc; }
+
+    .closing { text-align:center; padding:40px 0 0; }
+
+    footer {
+      padding:36px 20px;
+      text-align:center;
+      background:#050810;
+      color:var(--muted);
+      font-size:13px;
+      border-top:1px solid var(--line);
+    }
+
+    @media (max-width:900px) {
+      .features { grid-template-columns:1fr; }
+    }
+    @media (max-width:700px) {
+      .wrap { width:min(100% - 28px,1100px); }
+      nav .wrap { gap:0; justify-content:space-between; }
+      nav a { font-size:12px; padding:14px 4px; }
+      .hero { padding:44px 0; }
+      .hero-grid { grid-template-columns:1fr; gap:30px; }
+      .hero-picture { height:320px; }
+      section.content { padding:64px 0; }
+      .gallery { grid-template-columns:1fr; }
+      .gallery img { height:250px; }
+      .details th,.details td { padding:14px 12px; font-size:13px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <!-- ① 웹페이지 제목: 상품에 맞게 수정하세요. -->
+  <header id="top">
+    <div class="wrap">
+      <div class="eyebrow">ONEU LIFESTYLE</div>
+      <h1>세이코 sbpx083</h1>
+      <p>빛으로 충전하고, 품격으로 완성하다</p>
+    </div>
+  </header>
+
+  <!-- ② 메뉴: href의 #이름은 아래 section의 id와 연결됩니다. -->
+  <nav aria-label="상품 소개 메뉴">
+    <div class="wrap">
+      <a href="#intro">상품 소개</a>
+      <a href="#images">상품 이미지</a>
+      <a href="#video">상품 소개 동영상</a>
+      <a href="#detail">상품 상세페이지</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">NEW · DAILY ESSENTIAL</span>
+          <h2>시간을 넘어 ,<br>변하지 않는 가치</h2>
+          <p>세련된 디자인과 혁신적인 태양광 기술이 만난 세이코 SBPX083. 일상의 모든 순간을 더욱 특별하고 품격 있게 완성합니다.</p>
+          <a class="btn" href="#intro">상품 자세히 보기</a>
+        </div>
+        <!-- 실습: 아래 이미지 주소를 자신의 상품 이미지 파일명(예: product.jpg)으로 변경하세요. -->
+        <div class="hero-picture"><img src="상품이미지.png" alt="세이코 sbpx083 상품 연출 이미지"></div>
+      </div>
+    </div>
+
+    <!-- ③ 상품 소개 -->
+    <section id="intro" class="content">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">01 · INTRODUCTION</div><h2>상품 소개</h2><p>이 시계를 선택해야 하는 이유</p></div>
+        <div class="features">
+          <article class="feature"><div class="symbol">⌚</div><h3>세련된 디자인</h3><p>블랙 다이얼과 실버 메탈 밴드의 조화로 고급스럽고 깔끔한 분위기를 연출하며, 일상과 비즈니스룩 모두 잘 어울립니다.</p></article>
+          <article class="feature"><div class="symbol">☀️</div><h3>편리한 태양광 충전</h3><p>빛을 에너지로 사용하는 솔라 충전 방식으로, 완충 시 약 10개월 사용 가능합니다.</p></article>
+          <article class="feature"><div class="symbol">💎</div><h3>뛰어난 내구성과 실용성</h3><p>흠집에 강한 사파이어 글라스와 스테인리스 스틸 소재를 적용하고 날짜·요일 표시 기능까지 갖춰 실용성을 높였습니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 상품 이미지: 원하는 사진 파일로 교체하세요. -->
+    <section id="images" class="content alt">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">02 · GALLERY</div><h2>상품 이미지</h2><p>다양한 분위기에서 만나는 세이코 sbpx083</p></div>
+        <div class="gallery">
+          <figure><img src="세이코5.png" alt="시계 이미지 예시 1"><figcaption>01. 메인 상품 이미지</figcaption></figure>
+          <figure><img src="세이코6.png" alt="시계 이미지 예시2"><figcaption>02. 라이프스타일 이미지</figcaption></figure>
+          <figure><img src="세이코7.png" alt="시계 이미지 예시2"><figcaption>03. 실제 판매 이미지</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 동영상: 같은 폴더에 product-video.mp4 파일을 넣으면 재생됩니다. -->
+    <section id="video" class="content">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">03 · VIDEO</div><h2>상품 소개 동영상</h2><p>영상으로 더 생생하게 만나보세요</p></div>
+        <div class="video-box">
+          <video controls preload="metadata" poster="https://youtu.be/C772WC2JJlU">
+            <source src="product-video.mp4" type="video/mp4">
+            브라우저가 동영상 재생을 지원하지 않습니다.
+          </video>
+        </div>
+        <p class="video-note">※ 예시 동영상 파일은 포함되지 않았습니다. HTML 파일과 같은 폴더에 <strong>product-video.mp4</strong>를 넣으면 재생됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ⑥ 상품 상세정보: 상품에 맞게 내용을 수정하세요. -->
+    <section id="detail" class="content alt">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">04 · PRODUCT DETAILS</div><h2>상품 상세페이지</h2><p>구매 전 알아두면 좋은 상품 정보</p></div>
+        <div class="details">
+          <table>
+            <tbody>
+              <tr><th scope="row">상품명</th><td>세이코 셀렉션 SBPX083</td></tr>
+              <tr><th scope="row">가격</th><td>240,000원</td></tr>
+              <tr><th scope="row">구동 방식</th><td>태양광 충전식 솔라 무브먼트 (V158)</td></tr>
+              <tr><th scope="row">색상</th><td>블랙 다이얼 · 실버 스테인리스 밴드</td></tr>
+              <tr><th scope="row">소재</th><td>스테인리스 스틸 케이스 · 사파이어 글라스</td></tr>
+              <tr><th scope="row">크기</th><td>가로 37.4mm · 세로 44.4mm · 두께 9.2mm</td></tr>
+              <tr><th scope="row">주요 기능</th><td>날짜·요일 표시 · 과충전 방지 · 솔라 충전</td></tr>
+              <tr><th scope="row">특징</th><td>세련된 디자인, 뛰어난 내구성, 편리한 태양광 충전</td></tr>
+              <tr><th scope="row">충전 지속 시간</th><td>완충 시 약 10개월</td></tr>
+              <tr><th scope="row">방수 기능</th><td>일상생활용 방수</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="closing"><a class="btn" href="#top">맨 위로 이동 ↑</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 ONEU LIFESTYLE · 소프트웨어융합콘텐츠제작 실습용 예제</footer>
+</body>
+</html>
